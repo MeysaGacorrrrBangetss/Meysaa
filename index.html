@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cute Profile 🍎🐻</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== LOGIN PAGE (TAMBAHAN) ===== */
+#loginPage{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,#FFF6F1,#FFE8DC);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+}
+
+.login-card{
+  background:#FFFDFB;
+  border-radius:40px;
+  padding:50px 40px;
+  text-align:center;
+  width:90%;
+  max-width:420px;
+  border:3px solid #F6C9B6;
+  box-shadow:0 22px 40px rgba(90,58,46,.18);
+}
+
+.login-card h1{
+  font-family:'Baloo 2';
+  color:#C94A4A;
+  margin-bottom:10px;
+}
+
+.login-card p{
+  margin-bottom:25px;
+  background:#FFE0D2;
+  display:inline-block;
+  padding:8px 22px;
+  border-radius:999px;
+}
+
+.login-card input{
+  width:100%;
+  padding:14px 18px;
+  border-radius:999px;
+  border:2px solid #F3B7A6;
+  margin-bottom:16px;
+  font-family:'Quicksand';
+  font-size:1rem;
+  outline:none;
+}
+
+.login-card input:focus{
+  border-color:#C94A4A;
+}
+
+.login-card button{
+  width:100%;
+  padding:14px;
+  border-radius:999px;
+  border:none;
+  background:#C94A4A;
+  color:#FFF6EE;
+  font-family:'Baloo 2';
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.login-card button:hover{
+  background:#E96A6A;
+  transform:translateY(-3px);
+}
+
+.login-error{
+  color:#C94A4A;
+  margin-top:12px;
+  display:none;
+}
+
+/* ===== KODE ASLI (TIDAK DIUBAH) ===== */
+*{
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:'Quicksand',sans-serif;
+  color:#5A3A2E;
+
+  /* STRIPES TRANSPARAN */
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,210,194,.35),
+      rgba(255,210,194,.35) 12px,
+      rgba(255,255,255,.6) 12px,
+      rgba(255,255,255,.6) 24px
+    ),
+    linear-gradient(180deg,#FFF6F1,#FFE8DC);
+
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+  position:sticky;
+  top:0;
+  background:#C94A4A;
+  padding:14px 30px;
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  z-index:100;
+  border-bottom-left-radius:30px;
+  border-bottom-right-radius:30px;
+  box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+nav a{
+  font-family:'Baloo 2';
+  color:#FFF6EE;
+  text-decoration:none;
+  background:#E96A6A;
+  padding:8px 18px;
+  border-radius:999px;
+  position:relative;
+  overflow:hidden;
+  transition:.3s;
+}
+
+nav a:hover{
+  background:#FFD2C2;
+  color:#5A3A2E;
+  transform:translateY(-4px);
+}
+
+nav a.active{
+  background:#FFD2C2;
+  color:#5A3A2E;
+  animation:bounce .4s;
+}
+
+/* BEAR CLICK */
+nav a::after{
+  content:"🐻";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  font-size:18px;
+  opacity:.85;
+}
+
+nav a:active::after{
+  animation:bearPop .6s ease;
+}
+
+@keyframes bearPop{
+  0%{transform:translate(-50%,-50%) scale(0);opacity:0}
+  40%{transform:translate(-50%,-50%) scale(1.4);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(2.3);opacity:0}
+}
+
+@keyframes bounce{
+  50%{transform:scale(1.15)}
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:120px 20px 90px;
+}
+
+.profile-pic{
+  width:175px;
+  height:175px;
+  border-radius:50%;
+  object-fit:cover;
+  border:7px solid #FFD2C2;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+  animation:float 3.5s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-14px);}
+}
+
+header h1{
+  font-family:'Baloo 2';
+  font-size:2.8rem;
+  color:#C94A4A;
+  margin:18px 0 10px;
+}
+
+header p{
+  font-size:1.1rem;
+  background:#FFE0D2;
+  padding:6px 22px;
+  border-radius:999px;
+  display:inline-block;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:40px 20px 70px;
+}
+
+/* CARD */
+.card{
+  position:relative;
+  background:#FFFDFB;
+  border-radius:45px;
+  padding:46px;
+  margin-bottom:70px;
+  border:3px solid #F6C9B6;
+  box-shadow:
+    0 22px 40px rgba(90,58,46,.14),
+    inset 0 0 0 10px rgba(255,224,210,.35);
+  transition:.35s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+}
+
+.card h2{
+  font-family:'Baloo 2';
+  color:#C94A4A;
+  margin-bottom:22px;
+}
+
+/* STICKER */
+.card::before{
+  content:"🐻";
+  position:absolute;
+  top:-20px;
+  left:30px;
+  background:#FFE0D2;
+  padding:12px;
+  border-radius:50%;
+  box-shadow:0 6px 12px rgba(0,0,0,.15);
+}
+
+/* ABOUT */
+.about p{
+  line-height:1.9;
+  background:#FFF1E6;
+  padding:26px;
+  border-radius:22px;
+}
+
+/* BIODATA */
+.biodata ul{list-style:none;padding:0;}
+.biodata li{
+  padding:12px 0 12px 36px;
+  border-bottom:2px dotted #F3B7A6;
+  position:relative;
+}
+.biodata li::before{
+  content:"💗";
+  position:absolute;
+  left:0;
+}
+
+/* PORTFOLIO */
+.portfolio{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:24px;
+}
+
+.project{
+  background:#FFE0D2;
+  padding:26px;
+  border-radius:30px;
+  text-align:center;
+  border:3px solid #E96A6A;
+  transition:.3s;
+}
+
+.project:hover{
+  transform:translateY(-10px) rotate(-1deg);
+}
+
+/* KONTAK */
+.contact p{
+  margin:14px 0;
+  padding:12px 18px 12px 40px;
+  background:#FFF1E6;
+  border-radius:20px;
+  position:relative;
+}
+.contact p::before{
+  content:"🤎";
+  position:absolute;
+  left:16px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  background:#C94A4A;
+  color:#FFF6EE;
+  border-top-left-radius:40px;
+  border-top-right-radius:40px;
+  font-size:.9rem;
+}
+
+/* PAW CURSOR */
+.paw{
+  position:fixed;
+  pointer-events:none;
+  font-size:18px;
+  animation:fadeOut .8s forwards;
+  z-index:9999;
+}
+
+@keyframes fadeOut{
+  to{
+    transform:translateY(-20px) scale(.3);
+    opacity:0;
+  }
+}
+
+@media(max-width:600px){
+  header h1{font-size:2.2rem;}
+}
+/* TOMBOL GALERI CUTE */
+.show-btn{
+  margin-top:14px;
+  padding:10px 22px;
+  border:none;
+  border-radius:999px;
+  background:#C94A4A;
+  color:#FFF6EE;
+  font-family:'Baloo 2';
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 6px 14px rgba(0,0,0,.15);
+  transition:.3s;
+}
+
+.show-btn:hover{
+  background:#E96A6A;
+  transform:translateY(-4px) scale(1.05);
+}
+
+.show-btn:active{
+  transform:scale(.95);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+  <div class="login-card">
+    <h1>Welcome 🍎🐻</h1>
+    <p>Login dulu yaa ✨</p>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <div class="login-error" id="loginError">Username atau password salah 🥺</div>
+  </div>
+</div>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#biodata">Biodata</a>
+  <a href="#portofolio">Portofolio</a>
+  <a href="#kontak">Kontak</a>
+</nav>
+
+<header>
+  <img src="meyo.jpeg" class="profile-pic">
+  <h1>Hi, I’m Meyy! 🍎</h1>
+  <p>cute • cozy • creative 🐻</p>
+</header>
+
+<div class="container">
+
+<section id="biodata" class="card biodata">
+<h2>🐾 Biodata</h2>
+<ul>
+<li><strong>Nama:</strong> Meysa Putri Lestari</li>
+<li><strong>Kelas:</strong> XII.D</li>
+<li><strong>Sekolah:</strong> SMAS Budi Luhur</li>
+<li><strong>Hobi:</strong> Desain, Coding, Musik, Menggambar</li>
+<li><strong>Cita-cita:</strong> Software Engineer</li>
+</ul>
+</section>
+
+<section id="about" class="card about">
+<h2>🍎 About Me</h2>
+<p>
+Aku adalah pribadi yang dikenal berisik, aktif, dan penuh energi—namun tetap berorientasi pada prestasi. Bagiku, suara bukan sekadar kebisingan, melainkan cara untuk menyampaikan ide, memimpin diskusi, dan menghidupkan suasana. Aku memiliki ketertarikan dan keahlian di berbagai bidang, terutama public speaking, menggambar, desain, serta fisika, yang membentuk caraku berpikir kreatif sekaligus logis.
+
+
+Pengalaman dan konsistensiku dalam belajar membawaku meraih beasiswa Universitas Bina Nusantara (BINUS), sebuah pencapaian yang menjadi bukti bahwa keaktifan dan prestasi dapat berjalan beriringan. Aku senang mengeksplorasi hal baru, menuangkan ide ke dalam visual, serta mengubah konsep rumit menjadi sesuatu yang mudah dipahami. Dengan kombinasi kreativitas dan ketekunan, aku terus berkembang untuk menciptakan karya yang bermakna dan berdampak.
+</p>
+</section>
+
+
+<section id="portofolio" class="card">
+<h2>🍪 Portofolio</h2>
+
+<div class="portfolio">
+  <div class="project">
+    <h3>Website Aesthetic</h3>
+    <p>HTML & CSS bertema lucu.</p>
+  </div>
+
+  <div class="project">
+    <h3>Desain Visual</h3>
+    <p>Pandai menggambar digital dan membuat desain digital seperti poster.</p>
+    <button class="show-btn" onclick="toggleDesign(this)">Lihat Contoh 🎨</button>
+    <div class="design-gallery" style="display:none;margin-top:14px;">
+      <img src="imup.jpeg" alt="Contoh desain" style="width:100%;border-radius:18px;">
+      <img src="louie.jpeg" alt="Contoh desain" style="width:100%;border-radius:18px;">
+    </div>
+  </div>
+
+  <div class="project">
+    <h3>Public Speaking</h3>
+    <p>Pandai berkomunikasi, percaya diri, dan mampu menyampaikan ide dengan jelas.</p>
+  </div>
+</div>
+
+<!-- ===== KOTAK BARU: DETAILS PORTFOLIO ===== -->
+<div class="project" style="margin-top:30px;background:#FFF1E6;border:3px dashed #E96A6A;">
+  <h3>📌 Details for My Portfolio</h3>
+  <p>
+    Aku fokus mengembangkan karya di bidang <strong>desain visual</strong>, 
+    <strong>web aesthetic</strong>, dan <strong>public speaking</strong>.  
+    Setiap project dibuat dengan pendekatan visual yang soft, cozy, dan komunikatif.
+  </p>
+
+  <ul style="text-align:left;margin-top:14px;padding-left:20px;line-height:1.8;">
+    <li>🎨 Style desain: pastel, cute, clean, elegant</li>
+    <li>💻 Tools: HTML, CSS, Canva, IbisPaint</li>
+    <li>🧠 Strength: kreativitas, konsistensi, komunikasi</li>
+    <li>🚀 Goal: membangun portofolio profesional & personal brand</li>
+  </ul>
+</div>
+</section>
+
+
+<section id="kontak" class="card contact">
+<h2>💌 Kontak</h2>
+<p>WhatsApp: 081280037380</p>
+<p>Email: meyoow14@email.com</p>
+<p>Instagram: @meyxta</p>
+</section>
+
+</div>
+
+<footer>
+© 2026 | Cute Apple Bear Profile 🍎🐻🎀
+</footer>
+
+<script>
+// ===== LOGIN SCRIPT =====
+const VALID_USER = "meyy";
+const VALID_PASS = "12345";
+
+function login(){
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+  const err = document.getElementById("loginError");
+
+  if(u === VALID_USER && p === VALID_PASS){
+    document.getElementById("loginPage").style.display = "none";
+  }else{
+    err.style.display = "block";
+  }
+}
+
+// ===== KODE ASLI =====
+document.addEventListener("mousemove", e=>{
+  const paw=document.createElement("div");
+  paw.className="paw";
+  paw.innerText="🐾";
+  paw.style.left=e.pageX+"px";
+  paw.style.top=e.pageY+"px";
+  document.body.appendChild(paw);
+  setTimeout(()=>paw.remove(),800);
+});
+
+const navLinks=document.querySelectorAll("nav a");
+const sections=document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+  let current="";
+  sections.forEach(sec=>{
+    if(window.scrollY>=sec.offsetTop-120){
+      current=sec.getAttribute("id");
+    }
+  });
+  navLinks.forEach(a=>{
+    a.classList.remove("active");
+    if(a.getAttribute("href")==="#"+current){
+      a.classList.add("active");
+    }
+  });
+});
+function toggleDesign(btn){
+  const gallery = btn.nextElementSibling;
+  if(gallery.style.display === "none"){
+    gallery.style.display = "block";
+    btn.innerText = "Tutup Contoh ❌";
+  }else{
+    gallery.style.display = "none";
+    btn.innerText = "Lihat Contoh 🎨";
+  }
+}
+
+</script>
+
+</body>
+</html>
